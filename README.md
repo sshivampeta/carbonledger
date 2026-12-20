@@ -8,9 +8,11 @@ a high, because the inputs (server power, CPU utilization, grid intensity, hardw
 known exactly. It needs no cloud credentials, no database and no dashboard: one file in, one report out.
 
 ```
-pip install carbonledger
+pip install git+https://github.com/sshivampeta/carbonledger
 carbonledger estimate --sample
 ```
+
+(Not on PyPI yet. Once it is, `pip install carbonledger` will work.)
 
 ```
 ## Carbonledger estimate
@@ -62,8 +64,9 @@ df = e.breakdown(["service", "month"])
 ## GitHub Action
 
 ```yaml
-- uses: sshivampeta/carbonledger@v0
+- uses: sshivampeta/carbonledger@main
   with:
+    package: git+https://github.com/sshivampeta/carbonledger   # until the PyPI release
     focus-file: exports/focus-latest.csv.gz
     baseline-report: reports/last-month.json   # optional: show the change
     comment-on-pr: "false"
