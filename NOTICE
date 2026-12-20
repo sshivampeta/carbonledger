@@ -1,0 +1,21 @@
+Carbonledger
+Copyright 2026 Shivakumar Shivampeta
+
+This product includes data derived from Cloud Carbon Footprint
+(https://github.com/cloud-carbon-footprint/cloud-carbon-footprint),
+licensed under the Apache License, Version 2.0.
+  Cloud Carbon Footprint
+  (c) 2021 Thoughtworks, Inc.
+
+This product includes data from Google Cloud region-carbon-info
+(https://github.com/GoogleCloudPlatform/region-carbon-info),
+licensed under the Apache License, Version 2.0. Copyright Google LLC.
+
+This product includes electricity carbon intensity data from Ember
+(https://ember-energy.org), as redistributed by Our World in Data
+(https://github.com/owid/energy-data), licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0). The values were selected
+(latest year per country) and not otherwise modified.
+
+The synthetic sample bill (src/carbonledger/data/sample_focus.csv) is invented
+and contains no real billing data.

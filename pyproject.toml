@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "carbonledger"
+dynamic = ["version"]
+description = "Estimate cloud energy use and carbon emissions, with uncertainty ranges, from FOCUS billing exports (AWS, Azure, Google Cloud)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Shivakumar Shivampeta" }]
+keywords = ["carbon", "emissions", "cloud", "finops", "focus", "sustainability", "green-software", "aws", "azure", "gcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Topic :: System :: Monitoring",
+]
+dependencies = ["numpy>=1.23", "pandas>=1.5"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=12"]
+dev = ["pytest>=7", "ruff>=0.5", "jsonschema>=4"]
+
+[project.scripts]
+carbonledger = "carbonledger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sshivampeta/carbonledger"
+Issues = "https://github.com/sshivampeta/carbonledger/issues"
+Method = "https://github.com/sshivampeta/carbonledger/blob/main/METHOD.md"
+
+[tool.hatch.version]
+path = "src/carbonledger/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/carbonledger"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "schema", "scripts", "data-src", "README.md", "METHOD.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

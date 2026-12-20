@@ -1,0 +1,150 @@
+provider,region,location,gco2e_per_kwh,source,year,spread,note
+gcp,africa-south1,Johannesburg,641.42,google,2025,0.1,
+gcp,asia-east1,Taiwan,427.95,google,2025,0.1,
+gcp,asia-east2,Hong Kong,488.52,google,2025,0.1,
+gcp,asia-northeast1,Tokyo,449.23,google,2025,0.1,
+gcp,asia-northeast2,Osaka,298.92,google,2025,0.1,
+gcp,asia-northeast3,Seoul,359.05,google,2025,0.1,
+gcp,asia-south1,Mumbai,598.45,google,2025,0.1,
+gcp,asia-south2,Delhi,472.55,google,2025,0.1,
+gcp,asia-southeast1,Singapore,365.66,google,2025,0.1,
+gcp,asia-southeast2,Jakarta,587.8,google,2025,0.1,
+gcp,asia-southeast3,Bangkok,364.68,google,2025,0.1,
+gcp,australia-southeast1,Sydney,468.34,google,2025,0.1,
+gcp,australia-southeast2,Melbourne,415.89,google,2025,0.1,
+gcp,europe-central2,Warsaw,498.57,google,2025,0.1,
+gcp,europe-north1,Finland,29.84,google,2025,0.1,
+gcp,europe-north2,Stockholm,19.39,google,2025,0.1,
+gcp,europe-southwest1,Madrid,95.75,google,2025,0.1,
+gcp,europe-west1,Belgium,126.43,google,2025,0.1,
+gcp,europe-west10,Berlin,275.81,google,2025,0.1,
+gcp,europe-west12,Turin,202.03,google,2025,0.1,
+gcp,europe-west2,London,109.39,google,2025,0.1,
+gcp,europe-west3,Frankfurt,275.81,google,2025,0.1,
+gcp,europe-west4,Eemshaven,194.35,google,2025,0.1,
+gcp,europe-west5,nan,275.81,google,2025,0.1,
+gcp,europe-west6,Zürich,21.2,google,2025,0.1,
+gcp,europe-west8,Milan,202.03,google,2025,0.1,
+gcp,europe-west9,Paris,15.83,google,2025,0.1,
+gcp,me-central1,Doha,370.0,google,2025,0.1,
+gcp,me-central2,Dammam,381.29,google,2025,0.1,
+gcp,me-west1,Tel Aviv,380.95,google,2025,0.1,
+gcp,northamerica-northeast1,Montréal,11.36,google,2025,0.1,
+gcp,northamerica-northeast2,Toronto,74.2,google,2025,0.1,
+gcp,northamerica-south1,Mexico,293.25,google,2025,0.1,
+gcp,southamerica-east1,Sāo Paulo,73.25,google,2025,0.1,
+gcp,southamerica-west1,Santiago,209.94,google,2025,0.1,
+gcp,us-central1,Iowa,431.95,google,2025,0.1,
+gcp,us-central2,Oklahoma,417.39,google,2025,0.1,
+gcp,us-east1,South Carolina,579.44,google,2025,0.1,
+gcp,us-east2,Georgia,391.2,google,2025,0.1,
+gcp,us-east4,Northern Virginia,343.48,google,2025,0.1,
+gcp,us-east5,Columbus,343.48,google,2025,0.1,
+gcp,us-east7,Alabama and Tennessee,339.89,google,2025,0.1,
+gcp,us-south1,Dallas,299.13,google,2025,0.1,
+gcp,us-west1,Oregon,97.85,google,2025,0.1,
+gcp,us-west2,Los Angeles,149.91,google,2025,0.1,
+gcp,us-west3,Salt Lake City,567.51,google,2025,0.1,
+gcp,us-west4,Las Vegas,360.0,google,2025,0.1,
+aws,us-east-1,N. Virginia,343.48,google-proxy,2025,0.15,"Google Cloud us-east4 (Northern Virginia), same metro area or grid zone"
+aws,us-east-2,Ohio,343.48,google-proxy,2025,0.15,"Google Cloud us-east5 (Columbus), same metro area or grid zone"
+aws,us-west-1,N. California,149.91,google-proxy,2025,0.15,"Google Cloud us-west2 (Los Angeles), same metro area or grid zone"
+aws,us-west-2,Oregon,97.85,google-proxy,2025,0.15,"Google Cloud us-west1 (Oregon), same metro area or grid zone"
+aws,us-gov-east-1,Ohio,343.48,google-proxy,2025,0.15,"Google Cloud us-east5 (Columbus), same metro area or grid zone"
+aws,us-gov-west-1,Oregon,97.85,google-proxy,2025,0.15,"Google Cloud us-west1 (Oregon), same metro area or grid zone"
+aws,af-south-1,Cape Town,699.29,ember-country,2025,0.25,South Africa average
+aws,ap-east-1,Hong Kong,488.52,google-proxy,2025,0.15,"Google Cloud asia-east2 (Hong Kong), same metro area or grid zone"
+aws,ap-east-2,Taipei,427.95,google-proxy,2025,0.15,"Google Cloud asia-east1 (Taiwan), same metro area or grid zone"
+aws,ap-south-1,Mumbai,598.45,google-proxy,2025,0.15,"Google Cloud asia-south1 (Mumbai), same metro area or grid zone"
+aws,ap-south-2,Hyderabad,670.13,ember-country,2025,0.25,India average
+aws,ap-northeast-1,Tokyo,449.23,google-proxy,2025,0.15,"Google Cloud asia-northeast1 (Tokyo), same metro area or grid zone"
+aws,ap-northeast-2,Seoul,359.05,google-proxy,2025,0.15,"Google Cloud asia-northeast3 (Seoul), same metro area or grid zone"
+aws,ap-northeast-3,Osaka,298.92,google-proxy,2025,0.15,"Google Cloud asia-northeast2 (Osaka), same metro area or grid zone"
+aws,ap-southeast-1,Singapore,365.66,google-proxy,2025,0.15,"Google Cloud asia-southeast1 (Singapore), same metro area or grid zone"
+aws,ap-southeast-2,Sydney,468.34,google-proxy,2025,0.15,"Google Cloud australia-southeast1 (Sydney), same metro area or grid zone"
+aws,ap-southeast-3,Jakarta,587.8,google-proxy,2025,0.15,"Google Cloud asia-southeast2 (Jakarta), same metro area or grid zone"
+aws,ap-southeast-4,Melbourne,415.89,google-proxy,2025,0.15,"Google Cloud australia-southeast2 (Melbourne), same metro area or grid zone"
+aws,ap-southeast-5,Malaysia,601.97,ember-country,2025,0.25,Malaysia average
+aws,ap-southeast-6,New Zealand,92.76,ember-country,2025,0.25,New Zealand average
+aws,ap-southeast-7,Thailand,364.68,google-proxy,2025,0.15,"Google Cloud asia-southeast3 (Bangkok), same metro area or grid zone"
+aws,ca-central-1,Montreal,11.36,google-proxy,2025,0.15,"Google Cloud northamerica-northeast1 (Montréal), same metro area or grid zone"
+aws,ca-west-1,Calgary,190.72,ember-country,2025,2.0,Canada average
+aws,cn-north-1,Beijing,525.34,ember-country,2025,0.25,China average
+aws,cn-northwest-1,Ningxia,525.34,ember-country,2025,0.25,China average
+aws,eu-central-1,Frankfurt,275.81,google-proxy,2025,0.15,"Google Cloud europe-west3 (Frankfurt), same metro area or grid zone"
+aws,eu-central-2,Zurich,21.2,google-proxy,2025,0.15,"Google Cloud europe-west6 (Zürich), same metro area or grid zone"
+aws,eu-west-1,Ireland,256.54,ember-country,2025,0.25,Ireland average
+aws,eu-west-2,London,109.39,google-proxy,2025,0.15,"Google Cloud europe-west2 (London), same metro area or grid zone"
+aws,eu-west-3,Paris,15.83,google-proxy,2025,0.15,"Google Cloud europe-west9 (Paris), same metro area or grid zone"
+aws,eu-south-1,Milan,202.03,google-proxy,2025,0.15,"Google Cloud europe-west8 (Milan), same metro area or grid zone"
+aws,eu-south-2,Spain,153.6,ember-country,2025,0.25,Spain average
+aws,eu-north-1,Stockholm,19.39,google-proxy,2025,0.15,"Google Cloud europe-north2 (Stockholm), same metro area or grid zone"
+aws,il-central-1,Tel Aviv,380.95,google-proxy,2025,0.15,"Google Cloud me-west1 (Tel Aviv), same metro area or grid zone"
+aws,me-south-1,Bahrain,902.24,ember-country,2024,0.25,Bahrain average
+aws,me-central-1,UAE,467.51,ember-country,2024,0.25,United Arab Emirates average
+aws,mx-central-1,Mexico,474.02,ember-country,2025,0.25,Mexico average
+aws,sa-east-1,Sao Paulo,73.25,google-proxy,2025,0.15,"Google Cloud southamerica-east1 (Sāo Paulo), same metro area or grid zone"
+azure,eastus,Virginia,343.48,google-proxy,2025,0.15,"Google Cloud us-east4 (Northern Virginia), same metro area or grid zone"
+azure,eastus2,Virginia,343.48,google-proxy,2025,0.15,"Google Cloud us-east4 (Northern Virginia), same metro area or grid zone"
+azure,centralus,Iowa,431.95,google-proxy,2025,0.15,"Google Cloud us-central1 (Iowa), same metro area or grid zone"
+azure,northcentralus,Illinois,376.13,ccf-nerc,,0.25,NERC RFC average from Cloud Carbon Footprint (EPA eGRID)
+azure,southcentralus,Texas,299.13,google-proxy,2025,0.15,"Google Cloud us-south1 (Dallas), same metro area or grid zone"
+azure,westcentralus,Wyoming,298.65,ccf-nerc,,0.25,NERC WECC average from Cloud Carbon Footprint (EPA eGRID)
+azure,westus,California,149.91,google-proxy,2025,0.15,"Google Cloud us-west2 (Los Angeles), same metro area or grid zone"
+azure,westus2,Washington,97.85,google-proxy,2025,0.15,"Google Cloud us-west1 (Oregon), same metro area or grid zone"
+azure,westus3,Arizona,298.65,ccf-nerc,,0.25,NERC WECC average from Cloud Carbon Footprint (EPA eGRID)
+azure,canadacentral,Toronto,74.2,google-proxy,2025,0.15,"Google Cloud northamerica-northeast2 (Toronto), same metro area or grid zone"
+azure,canadaeast,Quebec City,11.36,google-proxy,2025,0.15,"Google Cloud northamerica-northeast1 (Montréal), same metro area or grid zone"
+azure,brazilsouth,Sao Paulo,73.25,google-proxy,2025,0.15,"Google Cloud southamerica-east1 (Sāo Paulo), same metro area or grid zone"
+azure,brazilsoutheast,Rio de Janeiro,109.95,ember-country,2025,0.25,Brazil average
+azure,mexicocentral,Queretaro,474.02,ember-country,2025,0.25,Mexico average
+azure,chilecentral,Santiago,209.94,google-proxy,2025,0.15,"Google Cloud southamerica-west1 (Santiago), same metro area or grid zone"
+azure,northeurope,Ireland,256.54,ember-country,2025,0.25,Ireland average
+azure,westeurope,Netherlands,194.35,google-proxy,2025,0.15,"Google Cloud europe-west4 (Eemshaven), same metro area or grid zone"
+azure,uksouth,London,109.39,google-proxy,2025,0.15,"Google Cloud europe-west2 (London), same metro area or grid zone"
+azure,ukwest,Cardiff,217.41,ember-country,2025,0.25,United Kingdom average
+azure,francecentral,Paris,15.83,google-proxy,2025,0.15,"Google Cloud europe-west9 (Paris), same metro area or grid zone"
+azure,francesouth,Marseille,41.44,ember-country,2025,0.25,France average
+azure,germanywestcentral,Frankfurt,275.81,google-proxy,2025,0.15,"Google Cloud europe-west3 (Frankfurt), same metro area or grid zone"
+azure,germanynorth,Berlin,275.81,google-proxy,2025,0.15,"Google Cloud europe-west10 (Berlin), same metro area or grid zone"
+azure,swedencentral,Gavle,35.26,ember-country,2025,0.25,Sweden average
+azure,switzerlandnorth,Zurich,21.2,google-proxy,2025,0.15,"Google Cloud europe-west6 (Zürich), same metro area or grid zone"
+azure,switzerlandwest,Geneva,39.22,ember-country,2025,0.25,Switzerland average
+azure,norwayeast,Oslo,28.11,ember-country,2025,0.25,Norway average
+azure,norwaywest,Stavanger,28.11,ember-country,2025,0.25,Norway average
+azure,polandcentral,Warsaw,498.57,google-proxy,2025,0.15,"Google Cloud europe-central2 (Warsaw), same metro area or grid zone"
+azure,italynorth,Milan,202.03,google-proxy,2025,0.15,"Google Cloud europe-west8 (Milan), same metro area or grid zone"
+azure,spaincentral,Madrid,95.75,google-proxy,2025,0.15,"Google Cloud europe-southwest1 (Madrid), same metro area or grid zone"
+azure,austriaeast,Vienna,116.91,ember-country,2025,0.25,Austria average
+azure,belgiumcentral,Brussels,149.82,ember-country,2025,0.25,Belgium average
+azure,denmarkeast,Copenhagen,114.41,ember-country,2025,0.25,Denmark average
+azure,eastasia,Hong Kong,488.52,google-proxy,2025,0.15,"Google Cloud asia-east2 (Hong Kong), same metro area or grid zone"
+azure,southeastasia,Singapore,365.66,google-proxy,2025,0.15,"Google Cloud asia-southeast1 (Singapore), same metro area or grid zone"
+azure,japaneast,Tokyo,449.23,google-proxy,2025,0.15,"Google Cloud asia-northeast1 (Tokyo), same metro area or grid zone"
+azure,japanwest,Osaka,298.92,google-proxy,2025,0.15,"Google Cloud asia-northeast2 (Osaka), same metro area or grid zone"
+azure,koreacentral,Seoul,359.05,google-proxy,2025,0.15,"Google Cloud asia-northeast3 (Seoul), same metro area or grid zone"
+azure,koreasouth,Busan,417.06,ember-country,2025,0.25,South Korea average
+azure,centralindia,Pune,670.13,ember-country,2025,0.25,India average
+azure,southindia,Chennai,670.13,ember-country,2025,0.25,India average
+azure,westindia,Mumbai,598.45,google-proxy,2025,0.15,"Google Cloud asia-south1 (Mumbai), same metro area or grid zone"
+azure,jioindiawest,Jamnagar,670.13,ember-country,2025,0.25,India average
+azure,jioindiacentral,Nagpur,670.13,ember-country,2025,0.25,India average
+azure,australiaeast,Sydney,468.34,google-proxy,2025,0.15,"Google Cloud australia-southeast1 (Sydney), same metro area or grid zone"
+azure,australiasoutheast,Melbourne,415.89,google-proxy,2025,0.15,"Google Cloud australia-southeast2 (Melbourne), same metro area or grid zone"
+azure,australiacentral,Canberra,525.18,ember-country,2025,0.25,Australia average
+azure,australiacentral2,Canberra,525.18,ember-country,2025,0.25,Australia average
+azure,southafricanorth,Johannesburg,641.42,google-proxy,2025,0.15,"Google Cloud africa-south1 (Johannesburg), same metro area or grid zone"
+azure,southafricawest,Cape Town,699.29,ember-country,2025,0.25,South Africa average
+azure,uaenorth,Dubai,467.51,ember-country,2024,0.25,United Arab Emirates average
+azure,uaecentral,Abu Dhabi,467.51,ember-country,2024,0.25,United Arab Emirates average
+azure,qatarcentral,Doha,370.0,google-proxy,2025,0.15,"Google Cloud me-central1 (Doha), same metro area or grid zone"
+azure,israelcentral,Israel,380.95,google-proxy,2025,0.15,"Google Cloud me-west1 (Tel Aviv), same metro area or grid zone"
+azure,newzealandnorth,Auckland,92.76,ember-country,2025,0.25,New Zealand average
+azure,indonesiacentral,Jakarta,587.8,google-proxy,2025,0.15,"Google Cloud asia-southeast2 (Jakarta), same metro area or grid zone"
+azure,malaysiawest,Kuala Lumpur,601.97,ember-country,2025,0.25,Malaysia average
+any,world,World,458.29,ember-aggregate,2025,0.4,Ember aggregate: World
+any,eu,European Union (27),209.9,ember-aggregate,2025,0.4,Ember aggregate: European Union (27)
+any,asia,Asia,573.36,ember-aggregate,2024,0.4,Ember aggregate: Asia
+any,us,United States,384.4,ember-aggregate,2025,0.4,Ember aggregate: United States
+any,europe,Europe,271.19,ember-aggregate,2025,0.4,Ember aggregate: Europe
+any,north-america,North America,369.12,ember-aggregate,2024,0.4,Ember aggregate: North America

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sshivampeta/carbonledger/blob/main/schema/report-v1.schema.json",
+  "title": "Carbonledger emissions report",
+  "description": "Estimated energy use and emissions for a cloud bill, with uncertainty ranges. Every range has low and high bounds of the stated interval, the median of the Monte Carlo draws, and a point estimate with every input at its central value.",
+  "type": "object",
+  "required": ["schema_version", "generator", "generated_at", "input", "method", "totals", "coverage", "group_by", "breakdown", "data_sources"],
+  "$defs": {
+    "range": {
+      "type": "object",
+      "required": ["low", "median", "high", "point"],
+      "properties": {
+        "low": {"type": "number"},
+        "median": {"type": "number"},
+        "high": {"type": "number"},
+        "point": {"type": "number"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["energy_kwh", "operational_kgco2e", "embodied_kgco2e", "total_kgco2e"],
+      "properties": {
+        "energy_kwh": {"$ref": "#/$defs/range"},
+        "operational_kgco2e": {"$ref": "#/$defs/range"},
+        "embodied_kgco2e": {"$ref": "#/$defs/range"},
+        "total_kgco2e": {"$ref": "#/$defs/range"}
+      }
+    }
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "pattern": "^1\\."},
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"const": "carbonledger"}, "version": {"type": "string"}}
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "input": {
+      "type": "object",
+      "properties": {
+        "file": {"type": ["string", "null"]},
+        "line_items": {"type": "integer"},
+        "usage_line_items": {"type": "integer"},
+        "providers": {"type": "array", "items": {"type": "string"}},
+        "months": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["samples", "seed", "interval"],
+      "properties": {
+        "samples": {"type": "integer", "minimum": 1},
+        "seed": {"type": "integer"},
+        "interval": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "cpu_utilization": {"type": ["number", "null"]},
+        "scope": {"type": "string"},
+        "coefficients": {"type": "object"}
+      }
+    },
+    "totals": {"$ref": "#/$defs/metrics"},
+    "coverage": {
+      "type": "object",
+      "required": ["cost_total", "unmapped_cost", "mapped_cost_share"],
+      "properties": {
+        "cost_total": {"type": "number"},
+        "cost_by_kind": {"type": "object", "additionalProperties": {"type": "number"}},
+        "unmapped_cost": {"type": "number"},
+        "mapped_cost_share": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "group_by": {
+      "type": "array",
+      "items": {"enum": ["provider", "service", "region", "month", "kind"]}
+    },
+    "breakdown": {
+      "type": "array",
+      "items": {
+        "allOf": [{"$ref": "#/$defs/metrics"}],
+        "type": "object",
+        "required": ["cost", "unmapped_cost"],
+        "properties": {
+          "provider": {"type": "string"},
+          "service": {"type": "string"},
+          "region": {"type": "string"},
+          "month": {"type": "string"},
+          "kind": {"type": "string"},
+          "cost": {"type": "number"},
+          "unmapped_cost": {"type": "number"}
+        }
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "license", "url"],
+        "properties": {
+          "name": {"type": "string"},
+          "used_for": {"type": "string"},
+          "license": {"type": "string"},
+          "url": {"type": "string"},
+          "attribution": {"type": "string"}
+        }
+      }
+    }
+  }
+}

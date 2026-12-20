@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First version.
+
+- Reads FOCUS 1.0+ exports (CSV, gzipped CSV, Parquet) from AWS, Azure and Google Cloud.
+- Maps line items to vCPU-hours, GPU-hours, memory, storage and network, with a flagged spend-based fallback.
+- Monte Carlo uncertainty: median and 90% interval for energy, operational, embodied and total emissions.
+- Coefficients from Cloud Carbon Footprint; grid intensity from Google region data and Ember.
+- CLI (`estimate`, `diff`, `sources`, `sample`), Python API, JSON schema, GitHub Action.

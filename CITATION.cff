@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Carbonledger, please cite it as below."
+title: "Carbonledger: cloud carbon estimates with uncertainty from FOCUS billing exports"
+type: software
+authors:
+  - family-names: Shivampeta
+    given-names: Shivakumar
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/sshivampeta/carbonledger"
+keywords:
+  - cloud computing
+  - carbon emissions
+  - FinOps
+  - FOCUS
+  - green software

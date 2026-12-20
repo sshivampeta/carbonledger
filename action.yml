@@ -1,0 +1,108 @@
+name: Carbonledger
+description: Estimate cloud energy use and carbon emissions, with uncertainty ranges, from a FOCUS billing export.
+author: Shivakumar Shivampeta
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  focus-file:
+    description: Path to a FOCUS export (.csv, .csv.gz or .parquet). Leave empty to run on the built-in sample.
+    required: false
+    default: ""
+  baseline-report:
+    description: Optional path to an earlier Carbonledger JSON report. When set, the summary shows the change.
+    required: false
+    default: ""
+  report-path:
+    description: Where to write the JSON report.
+    required: false
+    default: carbonledger-report.json
+  by:
+    description: Breakdown columns, from provider,service,region,month,kind.
+    required: false
+    default: provider,service,region,month
+  samples:
+    description: Monte Carlo draws.
+    required: false
+    default: "1000"
+  cpu-utilization:
+    description: Average CPU utilization (0-1), if known. Narrows the range.
+    required: false
+    default: ""
+  comment-on-pr:
+    description: Post the summary as a pull request comment ("true" or "false"). Needs pull-requests write permission.
+    required: false
+    default: "false"
+  package:
+    description: pip requirement to install. Override to pin a version or install from a path.
+    required: false
+    default: carbonledger
+  python-version:
+    description: Python version to run on.
+    required: false
+    default: "3.12"
+
+outputs:
+  total-kgco2e:
+    description: Median total emissions (kgCO2e).
+    value: ${{ steps.run.outputs.total }}
+  total-kgco2e-low:
+    description: Low end of the 90% interval (kgCO2e).
+    value: ${{ steps.run.outputs.low }}
+  total-kgco2e-high:
+    description: High end of the 90% interval (kgCO2e).
+    value: ${{ steps.run.outputs.high }}
+  report-path:
+    description: Path of the JSON report.
+    value: ${{ inputs.report-path }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Carbonledger
+      shell: bash
+      env:
+        PACKAGE: ${{ inputs.package }}
+      run: python -m pip install --disable-pip-version-check --quiet "$PACKAGE"
+
+    - name: Estimate emissions
+      id: run
+      shell: bash
+      env:
+        FOCUS_FILE: ${{ inputs.focus-file }}
+        BASELINE: ${{ inputs.baseline-report }}
+        REPORT: ${{ inputs.report-path }}
+        BY: ${{ inputs.by }}
+        SAMPLES: ${{ inputs.samples }}
+        CPU_UTIL: ${{ inputs.cpu-utilization }}
+      run: |
+        set -euo pipefail
+        args=(estimate --by "$BY" --samples "$SAMPLES" --json-output "$REPORT" -o carbonledger-summary.md)
+        if [ -n "$FOCUS_FILE" ]; then args+=("$FOCUS_FILE"); else args+=(--sample); fi
+        if [ -n "$CPU_UTIL" ]; then args+=(--cpu-utilization "$CPU_UTIL"); fi
+        carbonledger "${args[@]}"
+        if [ -n "$BASELINE" ] && [ -f "$BASELINE" ]; then
+          { carbonledger diff "$BASELINE" "$REPORT"; echo; cat carbonledger-summary.md; } > carbonledger-full.md
+        else
+          cp carbonledger-summary.md carbonledger-full.md
+        fi
+        cat carbonledger-full.md >> "$GITHUB_STEP_SUMMARY"
+        python - "$REPORT" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        t = json.load(open(sys.argv[1]))["totals"]["total_kgco2e"]
+        print(f"total={t['median']:.6g}\nlow={t['low']:.6g}\nhigh={t['high']:.6g}")
+        PY
+
+    - name: Comment on pull request
+      if: inputs.comment-on-pr == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+      run: gh api "repos/$REPO/issues/$PR/comments" -F body=@carbonledger-full.md > /dev/null
