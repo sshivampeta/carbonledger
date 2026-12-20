@@ -7,3 +7,7 @@ build/
 .pytest_cache/
 .ruff_cache/
 scripts/ccf_export/ccf
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
