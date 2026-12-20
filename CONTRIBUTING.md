@@ -7,9 +7,19 @@ Thanks for helping. Bug reports, mapping gaps and coefficient corrections are th
 ```
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,parquet]"
-pytest -q
-ruff check src tests scripts
+pre-commit install          # runs ruff, formatting and mypy before each commit
+pytest -q --cov             # fails below 90% coverage
+mypy
 ```
+
+Changes go through pull requests; `main` requires the CI checks to pass.
+
+## Golden-output tests
+
+`tests/golden/` holds the expected results for two fixed bills. If your change is meant to move
+the numbers (a new coefficient, a method fix), run `python scripts/update_golden.py`, commit the
+new files, and explain the change in the pull request and in CHANGELOG.md. If it isn't meant to,
+a golden-test failure means something changed by accident.
 
 ## Reporting a mapping gap
 

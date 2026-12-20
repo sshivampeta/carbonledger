@@ -11,6 +11,7 @@ See METHOD.md for the full description and the ranges.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -124,11 +125,11 @@ def _usage_rows(df: pd.DataFrame) -> pd.DataFrame:
     sig_cols = ["provider", "service", "category", "unit", "text"]
     sigs = usage[sig_cols].drop_duplicates()
     records = []
-    for row in sigs.itertuples(index=False):
-        for u in C.classify(row.provider, row.service, row.category, row.unit, row.text):
+    for row in sigs.to_dict("records"):
+        for u in C.classify(row["provider"], row["service"], row["category"], row["unit"], row["text"]):
             records.append(
                 {
-                    **row._asdict(),
+                    **row,
                     "kind": u.kind,
                     "factor": u.factor,
                     "key": u.key,
@@ -226,7 +227,8 @@ def build_groups(df: pd.DataFrame) -> pd.DataFrame:
             "pue",
         )
     }
-    for r in g.itertuples(index=False):
+    for rec in g.to_dict("records"):
+        r = SimpleNamespace(**{str(k): v for k, v in rec.items()})
         provider = r.provider if r.provider in co["providers"] else "aws"
         vcpu_h = gpu_h = mem = sto = net = 0.0
         mn = mx = gmn = gmx = 0.0
@@ -295,13 +297,13 @@ def build_groups(df: pd.DataFrame) -> pd.DataFrame:
     # vCPU-hours billed beside it, so only memory above the per-vCPU baseline is counted,
     # the same rule as for instance types (the CPU power figures already cover the rest).
     pair_cols = ["provider", "region", "service", "month"]
-    vcpu = (
+    paired = (
         g[(g["kind"] == C.COMPUTE) & (g["instance"] == "")]
         .groupby(pair_cols)["vcpu_hours"]
         .sum()
         .rename("paired_vcpu_hours")
     )
-    g = g.merge(vcpu, left_on=pair_cols, right_index=True, how="left")
+    g = g.merge(paired, left_on=pair_cols, right_index=True, how="left")
     g["paired_vcpu_hours"] = g["paired_vcpu_hours"].where(g["kind"] == C.MEMORY, 0.0).fillna(0.0)
     return g.reset_index(drop=True)
 

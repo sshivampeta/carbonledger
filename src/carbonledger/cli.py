@@ -46,25 +46,25 @@ def cmd_estimate(a: argparse.Namespace) -> int:
         return 2
     try:
         df = read_focus(path)
-    except FocusError as e:
-        print(f"error: {e}", file=sys.stderr)
+    except FocusError as err:
+        print(f"error: {err}", file=sys.stderr)
         return 2
     by = [x.strip() for x in a.by.split(",") if x.strip()]
     bad = [x for x in by if x not in ("provider", "service", "region", "month", "kind")]
     if bad:
         print(f"error: unknown --by column(s): {', '.join(bad)}", file=sys.stderr)
         return 2
-    e = estimate(df, Settings(samples=a.samples, seed=a.seed, cpu_utilization=a.cpu_utilization))
+    result = estimate(df, Settings(samples=a.samples, seed=a.seed, cpu_utilization=a.cpu_utilization))
     name = path.name if a.sample else str(path)
     if a.format == "json":
-        text = report.to_json(e, by, name)
+        text = report.to_json(result, by, name)
     elif a.format == "csv":
-        text = report.to_csv(e, by)
+        text = report.to_csv(result, by)
     else:
-        text = report.to_markdown(e, by, top=a.top, source_file=name)
+        text = report.to_markdown(result, by, top=a.top, source_file=name)
     _write(text, a.output)
     if a.json_output:
-        Path(a.json_output).write_text(report.to_json(e, by, name), encoding="utf-8")
+        Path(a.json_output).write_text(report.to_json(result, by, name), encoding="utf-8")
     return 0
 
 

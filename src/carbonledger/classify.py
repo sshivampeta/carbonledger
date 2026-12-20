@@ -233,8 +233,9 @@ def classify(provider: str, service: str, category: str, unit: str, text: str) -
         return [Usage(COMPUTE, factor=2.0, note="1 OCPU = 2 vCPUs")]
 
     if u in MEM_HOUR_UNITS:
-        if provider == "gcp" and GCP_CORE_RE.search(text):
-            return [Usage(COMPUTE, key=GCP_CORE_RE.search(text).group(1))]
+        core = GCP_CORE_RE.search(text) if provider == "gcp" else None
+        if core:
+            return [Usage(COMPUTE, key=core.group(1))]
         if "gpu" in text:
             return [Usage(UNMAPPED)]
         return [Usage(MEMORY)]
