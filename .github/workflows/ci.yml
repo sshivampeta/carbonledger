@@ -66,6 +66,7 @@ jobs:
       - name: Audit runtime dependencies for known vulnerabilities
         run: |
           python -m venv /tmp/audit
+          /tmp/audit/bin/pip install --quiet --upgrade pip
           /tmp/audit/bin/pip install --quiet . pip-audit
           /tmp/audit/bin/pip-audit --skip-editable --progress-spinner off
 
